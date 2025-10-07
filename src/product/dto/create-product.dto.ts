@@ -1,0 +1,32 @@
+import { IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, Length } from "class-validator"
+
+export class CreateProductDto {
+  @IsNotEmpty()
+  @IsString()
+  @Length(1, 50)
+  name: string
+
+  @IsNotEmpty()
+  @IsString()
+  @Length(1, 255)
+  shortDescription: string
+
+  @IsString()
+  longDescription: string
+
+  @IsNotEmpty()
+  @IsNumber()
+  price: number
+  
+  @IsOptional()
+  @IsNumber()
+  offerPrice: number
+
+  @IsNotEmpty()
+  @IsInt()
+  quantity: number
+
+  @IsNotEmpty()
+  @IsInt()
+  categoryId: number
+}
